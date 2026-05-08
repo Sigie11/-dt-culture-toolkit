@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Transformation Culture Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #0F6E56;
+  --green-light: #E1F5EE;
+  --green-mid: #1D9E75;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --ink: #1a1a1a;
+  --ink-secondary: #555;
+  --ink-muted: #888;
+  --surface: #fff;
+  --bg: #F7F5F0;
+  --border: rgba(0,0,0,0.1);
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+/* HEADER */
+.header {
+  background: var(--green);
+  padding: 2rem 1.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 30%;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.header-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+.header-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: #9FE1CB;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+}
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.header p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+/* NAV TABS */
+.tabs-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.tabs {
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+.tab {
+  flex: 1;
+  min-width: 120px;
+  padding: 14px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tab.active { color: var(--green); border-bottom-color: var(--green); }
+.tab:hover:not(.active) { color: var(--ink-secondary); background: var(--bg); }
+/* CONTENT */
+.content { max-width: 600px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.panel { display: none; animation: fadeIn 0.2s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+/* CARDS */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+/* SURVEY */
+.progress-track {
+  height: 3px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.q-counter { font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; }
+.q-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+.options { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  transition: all 0.15s;
+  background: var(--bg);
+}
+.opt:hover { border-color: var(--green-mid); background: var(--green-light); }
+.opt.selected { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 500; }
+.opt-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #ccc;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.opt.selected .opt-dot { background: var(--green); border-color: var(--green); }
+.opt.selected .opt-dot::after { content: '✓'; color: white; font-size: 10px; }
+.btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1.25rem; }
+.btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--bg); }
+.btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-green:hover { background: var(--green-mid); border-color: var(--green-mid); }
+/* RESULT */
+.result-hero {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+.result-score {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.result-label { font-size: 13px; opacity: 0.7; }
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 8px 0;
+}
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.rec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rec-icon { color: var(--green); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+/* GAP CANVAS */
+.dim-row {
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  margin-bottom: 10px;
+}
+.dim-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.dim-target { font-size: 11px; color: var(--ink-muted); margin-bottom: 10px; }
+.stars { display: flex; gap: 6px; }
+.star {
+  font-size: 24px;
+  cursor: pointer;
+  color: #ddd;
+  transition: color 0.1s, transform 0.1s;
+  user-select: none;
+}
+.star:hover { transform: scale(1.15); }
+.star.on { color: #EF9F27; }
+.gap-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.summary-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+.summary-num { font-family: 'DM Serif Display', serif; font-size: 2rem; }
+.summary-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+/* BRIEF */
+.field-group { margin-bottom: 1rem; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 6px; letter-spacing: 0.03em; text-transform: uppercase; }
+input[type=text], select, textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green); background: #fff; }
+.brief-output {
+  background: #1a1a1a;
+  color: #e8e8e8;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  font-family: 'DM Sans', sans-serif;
+  margin-top: 1rem;
+}
+.brief-output .section-head { color: #9FE1CB; font-weight: 600; letter-spacing: 0.06em; font-size: 11px; text-transform: uppercase; }
+.copy-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--green-mid); }
+/* SECTION LABEL */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">Phase 1 · Culture Diagnostic</div>
+    <h1>Digital Transformation<br/>Culture Toolkit</h1>
+    <p>Employee readiness survey · Cultural gap canvas · Innovation challenge brief</p>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('survey', this)">📋 Readiness Survey</div>
+    <div class="tab" onclick="showTab('canvas', this)">📊 Gap Canvas</div>
+    <div class="tab" onclick="showTab('brief', this)">💡 Challenge Brief</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SURVEY PANEL -->
+  <div id="panel-survey" class="panel active">
+    <div id="survey-main">
+      <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+      <div class="card" id="q-card"></div>
+      <div class="btn-row">
+        <button class="btn" id="btn-prev" onclick="prevQ()" style="display:none">← Back</button>
+        <button class="btn btn-green" id="btn-next" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+    <div id="survey-result" style="display:none"></div>
+  </div>
+
+  <!-- GAP CANVAS PANEL -->
+  <div id="panel-canvas" class="panel">
+    <div class="section-label">Rate your bank on each dimension · 1 = very weak · 5 = very strong</div>
+    <div id="dim-rows"></div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="calcGaps()">Analyse gaps →</button>
+    </div>
+    <div id="gap-result" style="display:none;margin-top:1.25rem;"></div>
+  </div>
+
+  <!-- BRIEF PANEL -->
+  <div id="panel-brief" class="panel">
+    <div class="card">
+      <div class="field-group">
+        <div class="field-label">Challenge name</div>
+        <input type="text" id="b-name" value="Build the Future Bank Challenge"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Bank / spinoff name</div>
+        <input type="text" id="b-bank" placeholder="e.g. NovaMFB Digital"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Focus area</div>
+        <select id="b-focus">
+          <option>Customer onboarding experience</option>
+          <option>Digital loan application</option>
+          <option>Agent network performance</option>
+          <option>Financial literacy for customers</option>
+          <option>Internal process automation</option>
+          <option>Customer retention &amp; loyalty</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Prize / incentive</div>
+        <input type="text" id="b-prize" placeholder="e.g. ₦500,000 or a seat on the pilot team"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Duration (weeks)</div>
+        <select id="b-weeks">
+          <option value="2">2 weeks</option>
+          <option value="3">3 weeks</option>
+          <option value="4" selected>4 weeks</option>
+          <option value="6">6 weeks</option>
+        </select>
+      </div>
+      <button class="btn btn-green" style="width:100%;padding:12px" onclick="genBrief()">Generate brief →</button>
+    </div>
+    <div id="brief-out" style="display:none">
+      <div class="brief-output" id="brief-text"></div>
+      <button class="copy-btn" onclick="copyBrief()">Copy brief to clipboard</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Built for microfinance bank digital transformation · Phase 1 Culture Diagnostic</div>
+
+<script>
+// ── SURVEY ──────────────────────────────────────────────
+const Qs = [
+  { q: "How comfortable are you using digital tools in your daily work?", opts: ["Not comfortable — I prefer manual/paper processes", "Somewhat comfortable with basic tools", "Comfortable with most digital tools", "Very comfortable — I actively seek out new tools"] },
+  { q: "When a new process or system is introduced, what is your usual reaction?", opts: ["I prefer to wait and see if it sticks before adopting", "I adopt it once I am told to by management", "I try to understand it quickly and adapt", "I am usually among the first to try and champion it"] },
+  { q: "How confident are you in using data or reports to make decisions?", opts: ["Not confident — I rely on experience and judgment", "Somewhat confident — I use data occasionally", "Confident — I regularly use data in my decisions", "Very confident — I seek out data proactively"] },
+  { q: "How do you respond when a project you worked on does not succeed?", opts: ["I find it discouraging and avoid risky initiatives", "I accept it but prefer proven approaches going forward", "I reflect on what went wrong and try a different approach", "I see it as valuable learning and move quickly to the next idea"] },
+  { q: "How much do you collaborate with other departments to get work done?", opts: ["Rarely — my work stays within my own team", "Occasionally — when required by a project", "Frequently — I regularly work across departments", "Always — cross-team collaboration is central to how I work"] },
+  { q: "How do you feel about the organisation moving toward a fully digital bank?", opts: ["Concerned — I worry about job security and disruptions", "Uncertain — I need more information before forming a view", "Supportive — I see clear benefits for staff and customers", "Excited — I am eager to help build something new"] },
+  { q: "How often do you proactively suggest improvements to how your team works?", opts: ["Rarely — I focus on executing my assigned tasks", "Sometimes — if I notice a clear problem", "Often — I regularly bring ideas to my team", "Very often — innovation is part of my mindset"] },
+  { q: "How would you describe your current level of digital and data literacy?", opts: ["Basic — I use email and standard office tools", "Intermediate — I can use dashboards and digital workflows", "Advanced — I work with data tools and digital platforms regularly", "Expert — I can build, configure, or train others on digital tools"] }
+];
+let cur = 0, ans = [];
+
+function renderQ() {
+  const q = Qs[cur];
+  let html = `<div class="q-counter">Question ${cur+1} of ${Qs.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">`;
+  q.opts.forEach((o,i) => {
+    const sel = ans[cur]===i;
+    html += `<div class="opt${sel?' selected':''}" onclick="pick(${i})"><div class="opt-dot">${sel?'✓':''}</div>${o}</div>`;
+  });
+  html += '</div>';
+  document.getElementById('q-card').innerHTML = html;
+  document.getElementById('prog').style.width = ((cur+1)/Qs.length*100)+'%';
+  document.getElementById('btn-prev').style.display = cur>0 ? 'inline-block' : 'none';
+  document.getElementById('btn-next').textContent = cur===Qs.length-1 ? 'See my results →' : 'Next →';
+}
+
+function pick(i) {
+  ans[cur] = i;
+  renderQ();
+}
+function nextQ() {
+  if (ans[cur]===undefined) { alert('Please select an answer to continue.'); return; }
+  if (cur < Qs.length-1) { cur++; renderQ(); } else showResult();
+}
+function prevQ() { if (cur>0) { cur--; renderQ(); } }
+
+function showResult() {
+  const score = ans.reduce((a,b)=>a+b,0);
+  const max = Qs.length*3;
+  const pct = Math.round(score/max*100);
+  let seg, bc, desc, recs;
+  if (pct>=70) {
+    seg='Adopter'; bc='badge-green';
+    desc='You are digitally curious, open to change, and ready to champion the transformation.';
+    recs=['Recruit as a culture ambassador for the spinoff','Involve in the agile pilot squad immediately','Consider for a change champion role in your department'];
+  } else if (pct>=40) {
+    seg='Skeptic'; bc='badge-amber';
+    desc='You are cautious but open. You move when you see evidence that change delivers real value.';
+    recs=['Enrol in Digital Academy — Practitioner track','Assign to a cross-functional squad as an observer first','Share early pilot wins to build your confidence'];
+  } else {
+    seg='Resistor'; bc='badge-red';
+    desc='You value stability and proven processes. Change feels threatening. This is understandable — and manageable with the right support.';
+    recs=['One-on-one coaching sessions recommended','Start with Digital Foundations track — low pressure environment','Address job security concerns directly and honestly with your manager'];
+  }
+  document.getElementById('survey-main').style.display='none';
+  document.getElementById('survey-result').style.display='block';
+  document.getElementById('survey-result').innerHTML = `
+    <div class="result-hero">
+      <div class="result-score">${pct}%</div>
+      <div class="result-label">Digital Readiness Score</div>
+      <div><span class="badge ${bc}">${seg}</span></div>
+    </div>
+    <div class="card">
+      <div class="section-label">Your profile</div>
+      <p style="font-size:14px;line-height:1.7;margin-bottom:1rem;">${desc}</p>
+      <div class="section-label">Recommended actions</div>
+      ${recs.map(r=>`<div class="rec-item"><span class="rec-icon">→</span><span>${r}</span></div>`).join('')}
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="resetSurvey()">Retake survey</button>
+      <button class="btn btn-green" onclick="shareResult('${seg}','${pct}')">Share result</button>
+    </div>`;
+}
+
+function resetSurvey() {
+  cur=0; ans=[];
+  document.getElementById('survey-main').style.display='block';
+  document.getElementById('survey-result').style.display='none';
+  renderQ();
+}
+
+function shareResult(seg, pct) {
+  const txt = `I just completed the Digital Transformation Readiness Survey.\n\nMy result: ${pct}% — ${seg}\n\nTake the survey here: ${window.location.href}`;
+  if (navigator.share) { navigator.share({ title: 'My DT Readiness Score', text: txt }); }
+  else { navigator.clipboard.writeText(txt); alert('Result copied to clipboard — share it on WhatsApp!'); }
+}
+
+// ── GAP CANVAS ──────────────────────────────────────────
+const DIMS = [
+  { name: 'Agility & continuous learning', target: 5, hint: 'Speed of decisions, willingness to iterate' },
+  { name: 'Customer-centricity', target: 5, hint: 'How deeply customer needs drive decisions' },
+  { name: 'Data-driven decision making', target: 4, hint: 'Reliance on analytics over intuition' },
+  { name: 'Cross-functional collaboration', target: 5, hint: 'Breaking silos, squad-based working' },
+  { name: 'Risk-aware innovation', target: 4, hint: 'Balance between boldness and governance' }
+];
+let scores = [2,2,2,2,2];
+
+function renderDims() {
+  let html = '';
+  DIMS.forEach((d,i) => {
+    html += `<div class="dim-row">
+      <div class="dim-name">${d.name}</div>
+      <div class="dim-target">${d.hint} · Target: ${d.target}/5</div>
+      <div class="stars" id="s${i}">
+        ${[1,2,3,4,5].map(n=>`<span class="star${scores[i]>=n?' on':''}" onclick="setStar(${i},${n})">★</span>`).join('')}
+      </div>
+      <div id="gb${i}"></div>
+    </div>`;
+  });
+  document.getElementById('dim-rows').innerHTML = html;
+}
+
+function setStar(i, n) {
+  scores[i]=n;
+  document.getElementById('s'+i).innerHTML = [1,2,3,4,5].map(x=>`<span class="star${n>=x?' on':''}" onclick="setStar(${i},${x})">★</span>`).join('');
+  document.getElementById('gb'+i).innerHTML='';
+  document.getElementById('gap-result').style.display='none';
+}
+
+function calcGaps() {
+  const gaps = DIMS.map((d,i) => ({name:d.name, gap:d.target-scores[i], score:scores[i], target:d.target}));
+  gaps.forEach((g,i) => {
+    let badge='';
+    if (g.gap<=0) badge=`<span class="gap-badge badge-green">✓ At target</span>`;
+    else if (g.gap===1) badge=`<span class="gap-badge badge-amber">Gap: −${g.gap}</span>`;
+    else badge=`<span class="gap-badge badge-red">Gap: −${g.gap}</span>`;
+    document.getElementById('gb'+i).innerHTML=badge;
+  });
+  const open = gaps.filter(g=>g.gap>0).sort((a,b)=>b.gap-a.gap);
+  const avgGap = open.length ? (open.reduce((a,b)=>a+b.gap,0)/open.length).toFixed(1) : 0;
+  let html = `<div class="section-label">Gap analysis result</div>
+    <div class="summary-grid">
+      <div class="summary-box"><div class="summary-num" style="color:var(--red)">${open.length}</div><div class="summary-lbl">Gaps to close</div></div>
+      <div class="summary-box"><div class="summary-num">${avgGap}</div><div class="summary-lbl">Avg gap size</div></div>
+    </div>`;
+  if (open.length) {
+    html += `<div class="card"><div class="section-label">Priority order</div>
+      ${open.map((g,i)=>`<div class="rec-item"><span style="font-weight:600;color:var(--green);min-width:18px">${i+1}.</span><span style="flex:1">${g.name}</span><span class="badge badge-red">−${g.gap}</span></div>`).join('')}
+    </div>`;
+  } else {
+    html += `<div class="card" style="background:var(--green-light);border-color:var(--green)"><p style="color:var(--green);font-size:14px;font-weight:500;">All dimensions are at or above target. Strong foundation for the spinoff. ✓</p></div>`;
+  }
+  document.getElementById('gap-result').innerHTML = html;
+  document.getElementById('gap-result').style.display = 'block';
+}
+
+// ── BRIEF ───────────────────────────────────────────────
+function genBrief() {
+  const name = document.getElementById('b-name').value;
+  const bank = document.getElementById('b-bank').value || '[Bank Name]';
+  const focus = document.getElementById('b-focus').value;
+  const prize = document.getElementById('b-prize').value || '[Prize TBD]';
+  const weeks = parseInt(document.getElementById('b-weeks').value);
+  const dl = new Date(); dl.setDate(dl.getDate()+weeks*7);
+  const dlStr = dl.toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'});
+
+  const text = `${name.toUpperCase()}
+${bank}  |  Open to all staff
+${'━'.repeat(40)}
+
+THE CHALLENGE
+
+We are building a digital bank. That future will be shaped by the people inside this organisation — and that includes you.
+
+We are looking for ideas that solve a real problem in: ${focus}.
+
+Your idea does not need to be perfect. It needs to be honest, practical, and customer-obsessed.
+${'━'.repeat(40)}
+
+WHO CAN ENTER
+
+All staff at ${bank}. Individual entries and team entries (up to 3 people) are both welcome. No technical background required.
+${'━'.repeat(40)}
+
+WHAT TO SUBMIT
+
+A one-page idea brief covering:
+
+  1. The customer problem — Who is affected and what frustrates them?
+  2. Your solution — What do you propose? Keep it simple.
+  3. Why digital? — How does technology make this better?
+  4. What you need — Resources or support to test the idea.
+${'━'.repeat(40)}
+
+HOW IT WORKS
+
+  Week 1–${Math.ceil(weeks*0.6)}: Submit your idea via [submission link/email]
+  Week ${Math.ceil(weeks*0.6)+1}–${weeks-1}: Shortlisted teams notified & coached
+  Week ${weeks}: Pitch day — 5 minutes to leadership
+
+  Deadline: ${dlStr}
+${'━'.repeat(40)}
+
+THE PRIZE
+
+${prize}
+
+Winning ideas will be seriously considered for piloting in the digital bank. Your name will be attached to what gets built.
+${'━'.repeat(40)}
+
+JUDGING CRITERIA
+
+  ✦ Customer impact
+  ✦ Feasibility — testable in 8 weeks
+  ✦ Digital fit
+  ✦ Team passion
+
+Questions? Contact [Transformation Lead] at [email].
+
+The future bank is yours to build.`;
+
+  document.getElementById('brief-text').textContent = text;
+  document.getElementById('brief-out').style.display = 'block';
+}
+
+function copyBrief() {
+  const t = document.getElementById('brief-text').textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b = document.querySelector('.copy-btn');
+    b.textContent = '✓ Copied to clipboard!';
+    setTimeout(()=>{ b.textContent='Copy brief to clipboard'; }, 2500);
+  });
+}
+
+// ── NAV ─────────────────────────────────────────────────
+function showTab(id, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── INIT ─────────────────────────────────────────────────
+renderQ();
+renderDims();
+</script>
+</body>
+</html>
